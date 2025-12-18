@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categorias - TechStore</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <a href="/" class="logo">
+                <div class="logo-icon">🗲</div>
+                <span>TechStore</span>
+            </a>
+            
+            <nav>
+                <a href="/">Home</a>
+                <a href="/products.html">Produtos</a>
+                <a href="/categories.html" class="active">Categorias</a>
+                <a href="/offers.html">Ofertas</a>
+                <a href="/about.html">Sobre</a>
+                <a href="/contact.html">Contato</a>
+            </nav>
+            
+            <div class="header-actions">
+            <button class="theme-toggle" title="Alternar tema">
+              <i class="fas fa-moon"></i>
+            </button>
+    
+            <div class="cart-icon" onclick="window.location.href='/cart.html'" title="Ver carrinho">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="cart-count" style="display: none;">0</span>
+            </div>
+    
+            <div class="user-icon" onclick="window.location.href='/profile.html'" title="Minha conta">
+              <i class="fas fa-user"></i>
+            </div>
+    
+            <button class="mobile-menu-toggle">
+              <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <section>
+        <div class="container">
+            <h1 style="margin-bottom: 1rem;">Categorias</h1>
+            <p class="text-muted" style="margin-bottom: 2rem;">Navegue por nossas principais categorias de produtos</p>
+            
+            <div class="grid grid-4">
+                <a href="/products.html?category=Eletrônicos" class="card" style="text-align: center; text-decoration: none; cursor: pointer;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">💻</div>
+                    <h3>Eletrônicos</h3>
+                    <p class="text-muted" style="font-size: 0.875rem; margin-bottom: 1rem;">120 produtos</p>
+                    <span class="text-muted" style="font-size: 0.875rem;">Computadores, tablets e acessórios</span>
+                </a>
+                
+                <a href="/products.html?category=Áudio" class="card" style="text-align: center; text-decoration: none; cursor: pointer;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">🎧</div>
+                    <h3>Áudio</h3>
+                    <p class="text-muted" style="font-size: 0.875rem; margin-bottom: 1rem;">45 produtos</p>
+                    <span class="text-muted" style="font-size: 0.875rem;">Fones, colunas e equipamentos</span>
+                </a>
+                
+                <a href="/products.html?category=Fotografia" class="card" style="text-align: center; text-decoration: none; cursor: pointer;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">📷</div>
+                    <h3>Fotografia</h3>
+                    <p class="text-muted" style="font-size: 0.875rem; margin-bottom: 1rem;">38 produtos</p>
+                    <span class="text-muted" style="font-size: 0.875rem;">Câmaras, lentes e acessórios</span>
+                </a>
+                
+                <a href="/products.html?category=Wearables" class="card" style="text-align: center; text-decoration: none; cursor: pointer;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">⌚</div>
+                    <h3>Wearables</h3>
+                    <p class="text-muted" style="font-size: 0.875rem; margin-bottom: 1rem;">52 produtos</p>
+                    <span class="text-muted" style="font-size: 0.875rem;">Smartwatches e pulseiras</span>
+                </a>
+                
+                <a href="/products.html?category=Gaming" class="card" style="text-align: center; text-decoration: none; cursor: pointer;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">🎮</div>
+                    <h3>Gaming</h3>
+                    <p class="text-muted" style="font-size: 0.875rem; margin-bottom: 1rem;">67 produtos</p>
+                    <span class="text-muted" style="font-size: 0.875rem;">Consolas, periféricos e jogos</span>
+                </a>
+                
+                <a href="/products.html?category=Drones" class="card" style="text-align: center; text-decoration: none; cursor: pointer;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">🚁</div>
+                    <h3>Drones</h3>
+                    <p class="text-muted" style="font-size: 0.875rem; margin-bottom: 1rem;">28 produtos</p>
+                    <span class="text-muted" style="font-size: 0.875rem;">Drones e acessórios</span>
+                </a>
+                
+                <a href="/products.html?category=Iluminação" class="card" style="text-align: center; text-decoration: none; cursor: pointer;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">💡</div>
+                    <h3>Iluminação</h3>
+                    <p class="text-muted" style="font-size: 0.875rem; margin-bottom: 1rem;">35 produtos</p>
+                    <span class="text-muted" style="font-size: 0.875rem;">Luzes LED e acessórios</span>
+                </a>
+                
+                <a href="/products.html?category=Acessórios" class="card" style="text-align: center; text-decoration: none; cursor: pointer;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">🔌</div>
+                    <h3>Acessórios</h3>
+                    <p class="text-muted" style="font-size: 0.875rem; margin-bottom: 1rem;">156 produtos</p>
+                    <span class="text-muted" style="font-size: 0.875rem;">Cabos, carregadores e mais</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Newsletter -->
+    <section style="background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, transparent 100%);">
+        <div class="container">
+            <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+                <h2>Receba as Melhores Ofertas</h2>
+                <p class="text-muted" style="margin-bottom: 2rem;">Inscreva-se na nossa newsletter e receba descontos exclusivos</p>
+                
+                <form style="display: flex; gap: 0.5rem;" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" placeholder="Seu email" required style="flex: 1;">
+                    <button type="submit" class="btn btn-primary">Inscrever</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TechStore</h3>
+                    <p class="text-muted" style="font-size: 0.875rem;">Sua loja online de confiança.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="/products.html">Produtos</a></li>
+                        <li><a href="/categories.html">Categorias</a></li>
+                        <li><a href="/about.html">Sobre</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 TechStore. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="/js/main.js"></script>
+    <script>
+        function subscribeNewsletter(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            
+            fetch('/php/api/newsletter.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    email: email
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showNotification('Inscrição realizada com sucesso!', 'success');
+                    event.target.reset();
+                } else {
+                    showNotification('Erro ao inscrever. Tente novamente.', 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Erro:', error);
+                showNotification('Erro ao inscrever. Tente novamente.', 'error');
+            });
+        }
+    </script>
+</body>
+</html>

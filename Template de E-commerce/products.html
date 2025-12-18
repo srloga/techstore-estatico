@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos - TechStore</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .products-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .products-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: none;
+            }
+        }
+        
+        .sidebar {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            height: fit-content;
+        }
+        
+        .filter-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .filter-group h4 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .filter-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            font-size: 0.875rem;
+        }
+        
+        .filter-group input[type="checkbox"],
+        .filter-group input[type="radio"] {
+            cursor: pointer;
+        }
+        
+        .search-bar {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .search-bar input {
+            flex: 1;
+        }
+        
+        .sort-select {
+            margin-bottom: 2rem;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .no-products {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem;
+            color: var(--muted);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <a href="/" class="logo">
+                <div class="logo-icon">🗲</div>
+                <span>TechStore</span>
+            </a>
+            
+            <nav>
+                <a href="/">Home</a>
+                <a href="/products.html" class="active">Produtos</a>
+                <a href="/categories.html">Categorias</a>
+                <a href="/offers.html">Ofertas</a>
+                <a href="/about.html">Sobre</a>
+                <a href="/contact.html">Contato</a>
+            </nav>
+            
+            <div class="header-actions">
+            <button class="theme-toggle" title="Alternar tema">
+              <i class="fas fa-moon"></i>
+            </button>
+    
+            <div class="cart-icon" onclick="window.location.href='/cart.html'" title="Ver carrinho">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="cart-count" style="display: none;">0</span>
+            </div>
+    
+            <div class="user-icon" onclick="window.location.href='/profile.html'" title="Minha conta">
+              <i class="fas fa-user"></i>
+            </div>
+    
+            <button class="mobile-menu-toggle">
+              <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <section style="padding: 2rem 0;">
+        <div class="container">
+            <h1 style="margin-bottom: 2rem;">Todos os Produtos</h1>
+            
+            <div class="products-container">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <div class="search-bar">
+                        <input type="text" id="search-input" placeholder="Buscar produtos..." onkeyup="filterProducts()">
+                        <button class="btn btn-primary btn-small">🔍</button>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4>Categoria</h4>
+                        <label>
+                            <input type="checkbox" value="Eletrônicos" onchange="filterProducts()"> Eletrônicos
+                        </label>
+                        <label>
+                            <input type="checkbox" value="Áudio" onchange="filterProducts()"> Áudio
+                        </label>
+                        <label>
+                            <input type="checkbox" value="Fotografia" onchange="filterProducts()"> Fotografia
+                        </label>
+                        <label>
+                            <input type="checkbox" value="Wearables" onchange="filterProducts()"> Wearables
+                        </label>
+                        <label>
+                            <input type="checkbox" value="Gaming" onchange="filterProducts()"> Gaming
+                        </label>
+                        <label>
+                            <input type="checkbox" value="Drones" onchange="filterProducts()"> Drones
+                        </label>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4>Preço</h4>
+                        <label>
+                            <input type="checkbox" value="0-100" onchange="filterProducts()"> Até €100
+                        </label>
+                        <label>
+                            <input type="checkbox" value="100-500" onchange="filterProducts()"> €100 - €500
+                        </label>
+                        <label>
+                            <input type="checkbox" value="500-1000" onchange="filterProducts()"> €500 - €1000
+                        </label>
+                        <label>
+                            <input type="checkbox" value="1000+" onchange="filterProducts()"> Acima de €1000
+                        </label>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4>Avaliação</h4>
+                        <label>
+                            <input type="checkbox" value="5" onchange="filterProducts()"> ⭐⭐⭐⭐⭐
+                        </label>
+                        <label>
+                            <input type="checkbox" value="4" onchange="filterProducts()"> ⭐⭐⭐⭐
+                        </label>
+                        <label>
+                            <input type="checkbox" value="3" onchange="filterProducts()"> ⭐⭐⭐
+                        </label>
+                    </div>
+                </aside>
+                
+                <!-- Products -->
+                <div>
+                    <div class="sort-select">
+                        <select onchange="sortProducts(this.value)" style="padding: 0.75rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); color: var(--foreground);">
+                            <option value="relevance">Ordenar por: Relevância</option>
+                            <option value="price-low">Preço: Menor para Maior</option>
+                            <option value="price-high">Preço: Maior para Menor</option>
+                            <option value="rating">Melhor Avaliação</option>
+                            <option value="newest">Mais Recentes</option>
+                        </select>
+                    </div>
+                    
+                    <div class="products-grid" id="products-grid">
+                        <!-- Carregado via JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TechStore</h3>
+                    <p class="text-muted" style="font-size: 0.875rem;">Sua loja online de confiança com os melhores produtos.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="/products.html">Todos os Produtos</a></li>
+                        <li><a href="/categories.html">Categorias</a></li>
+                        <li><a href="/about.html">Sobre Nós</a></li>
+                        <li><a href="/contact.html">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Suporte</h3>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Envios e Devoluções</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Termos de Serviço</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 TechStore. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="/js/main.js"></script>
+    <script>
+        let allProducts = [];
+        
+        // Carregar todos os produtos
+        function loadProducts() {
+            fetch('/php/api/products.php')
+                .then(response => response.json())
+                .then(data => {
+                    allProducts = data.products || [];
+                    displayProducts(allProducts);
+                })
+                .catch(error => console.error('Erro:', error));
+        }
+        
+        function displayProducts(products) {
+            const grid = document.getElementById('products-grid');
+            
+            if (products.length === 0) {
+                grid.innerHTML = '<div class="no-products">Nenhum produto encontrado</div>';
+                return;
+            }
+            
+            let html = '';
+            products.forEach(product => {
+                html += `
+                    <div class="product-card">
+                        <img src="${product.image}" alt="${product.name}" class="product-image">
+                        <div class="product-content">
+                            <p class="product-category">${product.category}</p>
+                            <h3 class="product-name">${product.name}</h3>
+                            <div class="product-rating">
+                                <span>⭐ ${product.rating}</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="price-current">€${product.price.toFixed(2)}</span>
+                                ${product.oldPrice ? `<span class="price-old">€${product.oldPrice.toFixed(2)}</span>` : ''}
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary btn-small add-to-cart-btn" data-product-id="${product.id}">
+                                    🛒 Adicionar
+                                </button>
+                                <button class="btn btn-secondary btn-small wishlist-btn" data-product-id="${product.id}">
+                                    ❤️
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            grid.innerHTML = html;
+            setupEventListeners();
+        }
+        
+        function filterProducts() {
+            const searchInput = document.getElementById('search-input').value.toLowerCase();
+            const categoryCheckboxes = document.querySelectorAll('.filter-group:nth-child(2) input[type="checkbox"]:checked');
+            const priceCheckboxes = document.querySelectorAll('.filter-group:nth-child(3) input[type="checkbox"]:checked');
+            const ratingCheckboxes = document.querySelectorAll('.filter-group:nth-child(4) input[type="checkbox"]:checked');
+            
+            const selectedCategories = Array.from(categoryCheckboxes).map(cb => cb.value);
+            const selectedPrices = Array.from(priceCheckboxes).map(cb => cb.value);
+            const selectedRatings = Array.from(ratingCheckboxes).map(cb => parseFloat(cb.value));
+            
+            const filtered = allProducts.filter(product => {
+                // Busca
+                if (searchInput && !product.name.toLowerCase().includes(searchInput)) {
+                    return false;
+                }
+                
+                // Categoria
+                if (selectedCategories.length > 0 && !selectedCategories.includes(product.category)) {
+                    return false;
+                }
+                
+                // Preço
+                if (selectedPrices.length > 0) {
+                    const matchPrice = selectedPrices.some(range => {
+                        if (range === '0-100') return product.price <= 100;
+                        if (range === '100-500') return product.price >= 100 && product.price <= 500;
+                        if (range === '500-1000') return product.price >= 500 && product.price <= 1000;
+                        if (range === '1000+') return product.price >= 1000;
+                        return false;
+                    });
+                    if (!matchPrice) return false;
+                }
+                
+                // Avaliação
+                if (selectedRatings.length > 0 && !selectedRatings.includes(product.rating)) {
+                    return false;
+                }
+                
+                return true;
+            });
+            
+            displayProducts(filtered);
+        }
+        
+        function sortProducts(sortBy) {
+            const sorted = [...allProducts];
+            
+            switch(sortBy) {
+                case 'price-low':
+                    sorted.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    sorted.sort((a, b) => b.price - a.price);
+                    break;
+                case 'rating':
+                    sorted.sort((a, b) => b.rating - a.rating);
+                    break;
+                case 'newest':
+                    sorted.reverse();
+                    break;
+                default:
+                    // Relevância (ordem original)
+                    break;
+            }
+            
+            displayProducts(sorted);
+        }
+        
+        // Carregar produtos ao iniciar
+        loadProducts();
+    </script>
+</body>
+</html>

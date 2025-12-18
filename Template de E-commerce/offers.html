@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ofertas - TechStore</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <a href="/" class="logo">
+                <div class="logo-icon">🗲</div>
+                <span>TechStore</span>
+            </a>
+            
+            <nav>
+                <a href="/">Home</a>
+                <a href="/products.html">Produtos</a>
+                <a href="/categories.html">Categorias</a>
+                <a href="/offers.html" class="active">Ofertas</a>
+                <a href="/about.html">Sobre</a>
+                <a href="/contact.html">Contato</a>
+            </nav>
+            
+            <div class="header-actions">
+            <button class="theme-toggle" title="Alternar tema">
+              <i class="fas fa-moon"></i>
+            </button>
+    
+            <div class="cart-icon" onclick="window.location.href='/cart.html'" title="Ver carrinho">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="cart-count" style="display: none;">0</span>
+            </div>
+    
+            <div class="user-icon" onclick="window.location.href='/profile.html'" title="Minha conta">
+              <i class="fas fa-user"></i>
+            </div>
+    
+            <button class="mobile-menu-toggle">
+              <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section style="background: linear-gradient(135deg, rgba(255, 215, 0, 0.15) 0%, transparent 100%); padding: 3rem 0;">
+        <div class="container">
+            <h1 style="margin-bottom: 1rem;">🎉 Ofertas Especiais</h1>
+            <p class="text-muted" style="font-size: 1.125rem;">Aproveite os melhores descontos em produtos selecionados</p>
+        </div>
+    </section>
+    
+    <!-- Ofertas -->
+    <section>
+        <div class="container">
+            <div class="grid grid-3" id="offers-grid">
+                <!-- Carregado via JavaScript -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TechStore</h3>
+                    <p class="text-muted" style="font-size: 0.875rem;">Sua loja online de confiança.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="/products.html">Produtos</a></li>
+                        <li><a href="/categories.html">Categorias</a></li>
+                        <li><a href="/about.html">Sobre</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 TechStore. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="/js/main.js"></script>
+    <script>
+        // Carregar ofertas
+        fetch('/php/api/products.php?featured=true')
+            .then(response => response.json())
+            .then(data => {
+                const container = document.getElementById('offers-grid');
+                let html = '';
+                
+                data.products.forEach(product => {
+                    if (product.oldPrice) {
+                        const discount = Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100);
+                        html += `
+                            <div class="product-card">
+                                <div style="position: relative;">
+                                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                                    <div style="position: absolute; top: 1rem; right: 1rem; background: var(--danger); color: white; padding: 0.5rem 0.75rem; border-radius: var(--radius); font-weight: 700; font-size: 0.875rem;">
+                                        -${discount}%
+                                    </div>
+                                </div>
+                                <div class="product-content">
+                                    <p class="product-category">${product.category}</p>
+                                    <h3 class="product-name">${product.name}</h3>
+                                    <div class="product-rating">
+                                        <span>⭐ ${product.rating}</span>
+                                    </div>
+                                    <div class="product-price">
+                                        <span class="price-current">€${product.price.toFixed(2)}</span>
+                                        <span class="price-old">€${product.oldPrice.toFixed(2)}</span>
+                                    </div>
+                                    <div class="product-actions">
+                                        <button class="btn btn-primary btn-small add-to-cart-btn" data-product-id="${product.id}">
+                                            🛒 Adicionar
+                                        </button>
+                                        <button class="btn btn-secondary btn-small wishlist-btn" data-product-id="${product.id}">
+                                            ❤️
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+                
+                if (html === '') {
+                    container.innerHTML = '<p style="grid-column: 1 / -1; text-align: center; color: var(--muted);">Nenhuma oferta disponível no momento</p>';
+                } else {
+                    container.innerHTML = html;
+                    setupEventListeners();
+                }
+            })
+            .catch(error => console.error('Erro:', error));
+    </script>
+</body>
+</html>
